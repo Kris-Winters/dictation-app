@@ -1,3 +1,3 @@
 # dictation-app
 
-A dictation app built on Mistral Voxtral. Work in progress.
+A dictation app built. Work in progress.
