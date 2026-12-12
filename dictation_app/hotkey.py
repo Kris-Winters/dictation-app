@@ -1,5 +1,5 @@
-from pynput import keyboard
-from recorder import record
+from dictation_app.recorder import record
+from dictation_app import config
 import config
 import threading
 
