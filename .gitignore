@@ -1,0 +1,9 @@
+.venv/
+.vscode/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.wav
+dist/
+build/
+.env
