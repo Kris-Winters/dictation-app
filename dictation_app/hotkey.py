@@ -7,6 +7,8 @@ from dictation_app.transcriber import transcribe
 def on_press():
     if config.press:
         config.press = False
+        
+        
     else:
         
         config.press = True

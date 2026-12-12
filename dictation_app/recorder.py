@@ -6,7 +6,6 @@ RATE = 16000
 FORMAT = pyaudio.paInt16
 CHANNELS = 1
 CHUNK = 1024
-DURATION = 3
 
 
 

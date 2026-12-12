@@ -1,5 +1,9 @@
 import os
 from dotenv import load_dotenv
+import pyperclip
+from pynput.keyboard import Key, Controller
+
+
 
 load_dotenv()
 
@@ -15,4 +19,9 @@ def transcribe():
             file={"file_name": "recording.wav", "content": audio},
         )
 
-    print(transcription.text)
+    pyperclip.copy(transcription.text)
+    keyboard = Controller()
+
+    with keyboard.pressed(Key.ctrl):
+        keyboard.press('v')
+        keyboard.release('v')
