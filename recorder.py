@@ -5,17 +5,20 @@ RATE = 16000
 FORMAT = pyaudio.paInt16
 CHANNELS = 1
 CHUNK = 1024
-DURATION = 10
+DURATION = 3
 
 p = pyaudio.PyAudio()
 stream = p.open(format=FORMAT, channels=CHANNELS, rate=RATE, input=True)
 
-with wave.open("recordings/recording.wav", "wb") as wf:
-    wf.setnchannels(CHANNELS)
-    wf.setsampwidth(p.get_sample_size(FORMAT))
-    wf.setframerate(RATE)
-    for _ in range(RATE // CHUNK * DURATION):
-        wf.writeframes(stream.read(CHUNK))
+def record():
 
-stream.close()
-p.terminate()   
+
+    with wave.open("recordings/recording.wav", "wb") as wf:
+        wf.setnchannels(CHANNELS)
+        wf.setsampwidth(p.get_sample_size(FORMAT))
+        wf.setframerate(RATE)
+        for _ in range(RATE // CHUNK * DURATION):
+            wf.writeframes(stream.read(CHUNK))
+
+    stream.close()
+    p.terminate()   
