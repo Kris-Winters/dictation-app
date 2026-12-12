@@ -5,12 +5,14 @@ load_dotenv()
 
 from mistralai.client import Mistral
 
-client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+def transcribe():
 
-with open("recordings/recording.wav", "rb") as audio:
-    transcription = client.audio.transcriptions.complete(
-        model="voxtral-mini-transcribe-3-0",
-        file={"file_name": "recording.wav", "content": audio},
-    )
+    client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
-print(transcription.text)
+    with open("recordings/recording.wav", "rb") as audio:
+        transcription = client.audio.transcriptions.complete(
+            model="voxtral-mini-transcribe-3-0",
+            file={"file_name": "recording.wav", "content": audio},
+        )
+
+    print(transcription.text)
