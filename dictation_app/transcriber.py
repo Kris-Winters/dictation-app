@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 import pyperclip
 from pynput.keyboard import Key, Controller
 from rewriter import rewrite
+from overlay import Overlay
 
 
 
@@ -10,8 +11,8 @@ load_dotenv()
 
 from mistralai.client import Mistral
 
-def transcribe():
-
+def transcribe(overlay:Overlay):
+    overlay.set_state("processing")
     client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
     with open("recordings/recording.wav", "rb") as audio:
@@ -26,4 +27,6 @@ def transcribe():
     with keyboard.pressed(Key.ctrl):
         keyboard.press('v')
         keyboard.release('v')
+    overlay.set_state("idle")
+    
     

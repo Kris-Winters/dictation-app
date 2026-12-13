@@ -18,7 +18,7 @@ I use [10 test cases](evals/test_cases.json) to check how well the cleanup works
 
 ### What's next
 
-- Show a small window while the app records and processes speech.
+- Make the audio bars respond to my microphone.
 
 ## Run on Windows
 
@@ -32,3 +32,7 @@ New-Item -ItemType Directory -Path recordings
 ```
 
 After setup, you only need the last command.
+
+## AI use
+
+I used GPT-6.3 Astra to design and build the [PySide6 overlay](dictation_app/overlay.py), including the audio bars, timer and loading animation.
