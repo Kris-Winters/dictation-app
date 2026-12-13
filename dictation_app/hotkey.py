@@ -16,7 +16,7 @@ def on_press():
         config.press = False
         
     else:
-        if config.x.is_alive():
+        if config.x is not None and config.x.is_alive():
             return
         overlay.state_changed.emit("recording")
         config.press = True
