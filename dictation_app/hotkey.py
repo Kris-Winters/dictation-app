@@ -17,7 +17,7 @@ def on_press():
         
         
     else:
-        overlay.set_state("recording")
+        overlay.state_changed.emit("recording")
         config.press = True
         x  = threading.Thread(target=record_transcribe,args=(overlay,))
         x.start()

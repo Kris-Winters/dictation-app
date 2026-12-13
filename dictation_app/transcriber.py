@@ -12,7 +12,7 @@ load_dotenv()
 from mistralai.client import Mistral
 
 def transcribe(overlay:Overlay):
-    overlay.set_state("processing")
+    overlay.state_changed.emit("processing")
     client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
     with open("recordings/recording.wav", "rb") as audio:
@@ -27,6 +27,6 @@ def transcribe(overlay:Overlay):
     with keyboard.pressed(Key.ctrl):
         keyboard.press('v')
         keyboard.release('v')
-    overlay.set_state("idle")
+    overlay.state_changed.emit("idle")
     
     

@@ -4,14 +4,16 @@ import math
 import sys
 from collections import deque
 
-from PySide6.QtCore import QElapsedTimer, QRectF, Qt, QTimer, Slot
+from PySide6.QtCore import QElapsedTimer, QRectF, Qt, QTimer, Slot,Signal
 from PySide6.QtGui import QColor, QCursor, QFont, QPainter, QPen
 from PySide6.QtWidgets import QApplication, QWidget
 
 
 class Overlay(QWidget):
+    state_changed = Signal(str)
     def __init__(self):
         super().__init__()
+        self.state_changed.connect(self.set_state)
         self.setWindowFlags(
             Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
             | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput
