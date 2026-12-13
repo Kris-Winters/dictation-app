@@ -23,8 +23,17 @@ def on_press():
         x.start()
     
 def record_transcribe(overlay:Overlay):
-    record(overlay)
-    transcribe(overlay)    
+    try:
+        record(overlay)
+        transcribe(overlay)  
+    except Exception as e:
+        print(e)
+    finally:
+        config.press = False
+        overlay.state_changed.emit("idle")
+        
+
+      
 
 def on_release():
     None

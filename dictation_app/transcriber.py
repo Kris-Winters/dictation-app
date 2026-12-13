@@ -21,7 +21,7 @@ def transcribe(overlay:Overlay):
             file={"file_name": "recording.wav", "content": audio},
         )
     transcriptiontext = transcription.text
-    if transcriptiontext != "":
+    if transcriptiontext.strip() != "":
 
         pyperclip.copy(rewrite(transcriptiontext))
         keyboard = Controller()
@@ -29,6 +29,5 @@ def transcribe(overlay:Overlay):
         with keyboard.pressed(Key.ctrl):
             keyboard.press('v')
             keyboard.release('v')
-    overlay.state_changed.emit("idle")
     
     
