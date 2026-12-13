@@ -20,6 +20,10 @@ Press `Ctrl+Alt+H` to record. Press it again to stop. The app cleans up what you
 
 </div>
 
+## Project Status
+
+**In active development.** The app records your voice, transcribes what you say, cleans up the text and pastes it where you're typing.
+
 ## Preview
 
 <table>
@@ -113,7 +117,7 @@ From the project folder, run the app and leave PowerShell open.
 2. Press `Ctrl+Alt+H` and start speaking.
 3. Press `Ctrl+Alt+H` again and keep the text field focused until the text appears.
 
-**Current limitation** — Wait for the overlay to disappear before starting another recording. A second recording can overwrite the file while the first one is still processing.
+The app ignores the shortcut while it processes a recording. Wait for the overlay to disappear before starting another one.
 
 ## Evaluations
 
