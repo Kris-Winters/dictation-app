@@ -20,13 +20,15 @@ def transcribe(overlay:Overlay):
             model="voxtral-mini-transcribe-3-0",
             file={"file_name": "recording.wav", "content": audio},
         )
-   
-    pyperclip.copy(rewrite(transcription.text))
-    keyboard = Controller()
+    transcriptiontext = transcription.text
+    if transcriptiontext != "":
 
-    with keyboard.pressed(Key.ctrl):
-        keyboard.press('v')
-        keyboard.release('v')
+        pyperclip.copy(rewrite(transcriptiontext))
+        keyboard = Controller()
+
+        with keyboard.pressed(Key.ctrl):
+            keyboard.press('v')
+            keyboard.release('v')
     overlay.state_changed.emit("idle")
     
     
