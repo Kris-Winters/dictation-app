@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 import pyperclip
 from pynput.keyboard import Key, Controller
+from rewriter import rewrite
 
 
 
@@ -18,10 +19,11 @@ def transcribe():
             model="voxtral-mini-transcribe-3-0",
             file={"file_name": "recording.wav", "content": audio},
         )
-
-    pyperclip.copy(transcription.text)
+   
+    pyperclip.copy(rewrite(transcription.text))
     keyboard = Controller()
 
     with keyboard.pressed(Key.ctrl):
         keyboard.press('v')
         keyboard.release('v')
+    
