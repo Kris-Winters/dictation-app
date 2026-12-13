@@ -6,14 +6,14 @@ load_dotenv()
 
 def rewrite(input:str)->str:
     client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
-    response = client.chat.complete(model = "mistral-medium-latest",messages=[
+    response = client.chat.complete(model = "mistral-small-latest",messages=[
         {
             "role": "user",
             "content": input,
 
         },{
             "role": "system",
-            "content": "Clean up any gramatic errors and stop words / talking mistakes. Do only ever give the updated tekst back nothing else"
+            "content": "Clean up any grammatical errors and filler words / talking mistakes. Do only give the updated text back nothing else"
         }
     ],stream=False, response_format={
         "type": "json_schema",

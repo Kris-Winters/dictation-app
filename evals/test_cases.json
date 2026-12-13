@@ -1,0 +1,52 @@
+[
+  {
+    "input": "I want to meet on Monday uh sorry Tuesday",
+    "expected": "I want to meet on Tuesday.",
+    "category": "self_correction"
+  },
+  {
+    "input": "Book a table for four, sorry, six people at seven.",
+    "expected": "Book a table for six people at seven.",
+    "category": "self_correction"
+  },
+  {
+    "input": "Um, can you send me the slides?",
+    "expected": "Can you send me the slides?",
+    "category": "filler_words"
+  },
+  {
+    "input": "I'd like to, uh, try the new version.",
+    "expected": "I'd like to try the new version.",
+    "category": "filler_words"
+  },
+  {
+    "input": "She don't have access to the folder.",
+    "expected": "She doesn't have access to the folder.",
+    "category": "grammar"
+  },
+  {
+    "input": "I didn't saw your message until this morning.",
+    "expected": "I didn't see your message until this morning.",
+    "category": "grammar"
+  },
+  {
+    "input": "I'll send you the the link after lunch.",
+    "expected": "I'll send you the link after lunch.",
+    "category": "repeated_words"
+  },
+  {
+    "input": "We need to we need to restart the app.",
+    "expected": "We need to restart the app.",
+    "category": "repeated_words"
+  },
+  {
+    "input": "What time does the last train leave?",
+    "expected": "What time does the last train leave?",
+    "category": "already_correct"
+  },
+  {
+    "input": "Please keep the meeting ID 0042 in the subject line.",
+    "expected": "Please keep the meeting ID 0042 in the subject line.",
+    "category": "already_correct"
+  }
+]
