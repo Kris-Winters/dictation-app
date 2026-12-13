@@ -11,9 +11,11 @@ from PySide6.QtWidgets import QApplication, QWidget
 
 class Overlay(QWidget):
     state_changed = Signal(str)
+    volume_changed = Signal(float)
     def __init__(self):
         super().__init__()
         self.state_changed.connect(self.set_state)
+        self.volume_changed.connect(self.set_level)
         self.setWindowFlags(
             Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
             | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput

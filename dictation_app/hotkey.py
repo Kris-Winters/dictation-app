@@ -23,7 +23,7 @@ def on_press():
         x.start()
     
 def record_transcribe(overlay:Overlay):
-    record()
+    record(overlay)
     transcribe(overlay)    
 
 def on_release():
