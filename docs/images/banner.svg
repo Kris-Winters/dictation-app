@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 180" width="1080" height="180">
+  <title>Dictation App</title>
+  <defs>
+    <radialGradient id="background">
+      <stop stop-color="#442826"/>
+      <stop offset="1" stop-color="#19191d"/>
+    </radialGradient>
+    <linearGradient id="signal">
+      <stop stop-color="#ff8066" stop-opacity=".12"/>
+      <stop offset=".65" stop-color="#ff8066"/>
+      <stop offset="1" stop-color="#ffb59f"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1" fill="#fff" opacity=".09"/>
+    </pattern>
+    <path id="wave" stroke="url(#signal)" stroke-width="6" stroke-linecap="round"
+      d="M24 89v2 M36 88v4 M48 89v2 M60 85v10 M72 82v16 M84 87v6 M96 89v2
+         M108 84v12 M120 78v24 M132 71v38 M144 82v16 M156 86v8 M168 88v4
+         M180 87v6 M192 82v16 M204 74v32 M216 61v58 M228 70v40 M240 80v20
+         M252 66v48 M264 79v22 M276 85v10 M288 88v4 M300 84v12 M312 78v24
+         M324 69v42 M336 48v84 M348 60v60 M360 76v28 M372 64v52 M384 37v106
+         M396 50v80 M408 68v44 M420 75v30 M432 66v48 M444 79v22 M456 86v8"/>
+  </defs>
+  <rect width="1080" height="180" rx="20" fill="url(#background)"/>
+  <rect width="1080" height="180" rx="20" fill="url(#dots)"/>
+  <use xlink:href="#wave"/>
+  <use xlink:href="#wave" transform="translate(1080 0) scale(-1 1)"/>
+  <circle cx="540" cy="90" r="64" stroke="#ff8066" stroke-opacity=".35" fill="none"/>
+  <circle cx="540" cy="90" r="54" fill="#ff8066"/>
+  <g stroke="#19191d" stroke-width="6" stroke-linecap="round" fill="none">
+    <rect x="529" y="58" width="22" height="38" rx="11"/>
+    <path d="M518 85a22 22 0 0 0 44 0 M540 107v14 M529 121h22"/>
+  </g>
+</svg>

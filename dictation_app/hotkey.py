@@ -15,12 +15,13 @@ def on_press():
     if config.press:
         config.press = False
         
-        
     else:
+        if config.x.is_alive():
+            return
         overlay.state_changed.emit("recording")
         config.press = True
-        x  = threading.Thread(target=record_transcribe,args=(overlay,))
-        x.start()
+        config.x  = threading.Thread(target=record_transcribe,args=(overlay,))
+        config.x.start()
     
 def record_transcribe(overlay:Overlay):
     try:

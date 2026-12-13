@@ -1,38 +1,134 @@
-# Dictation app
+<div align="center">
 
-I'm building a Python app that lets me type with my voice.
+<img src="docs/images/banner.svg" width="100%" alt="Microphone with an audio waveform">
 
-Press `Ctrl+Alt+H` to start recording and press it again to stop. The app pastes the text where you're typing.
+# Dictation App
 
-## Project status
+**A Windows app that lets you type with your voice.**
 
-The first version works on Windows. I run it from PowerShell and use the shortcut in other apps.
+Press `Ctrl+Alt+H` to record. Press it again to stop. The app cleans up what you said and pastes it where you're typing.
 
-The app sends the recording to Mistral's Voxtral for transcription. Mistral Small then fixes grammar and removes filler words.
+[Kris Winters](https://github.com/Kris-Winters)
 
-I use [10 test cases](evals/test_cases.json) to check how well the cleanup works. Here's one example.
+<p>
+  <img src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&amp;logoColor=white" alt="Python 3.13">
+  <img src="https://img.shields.io/badge/UI-PySide6-24734B?logo=qt&amp;logoColor=white" alt="PySide6">
+  <img src="https://img.shields.io/badge/Mistral-Voxtral%20%2B%20Small-E65F38" alt="Mistral Voxtral and Small">
+</p>
 
-| Raw transcript | Expected text |
+[Getting Started](#getting-started) · [How It Works](#how-it-works) · [Evaluations](#evaluations) · [Report a Bug](https://github.com/Kris-Winters/dictation-app/issues/new)
+
+</div>
+
+## Preview
+
+<table>
+  <tr>
+    <th width="50%">Recording</th>
+    <th width="50%">Processing</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/recording.png" width="294" alt="Microphone level and recording time"></td>
+    <td align="center"><img src="docs/images/processing.png" width="294" alt="Spinner and processing time"></td>
+  </tr>
+</table>
+
+| What you say | What gets pasted |
 | --- | --- |
 | I want to meet on Monday uh sorry Tuesday | I want to meet on Tuesday. |
 
-### What's next
+## Features
 
-- Make the audio bars respond to my microphone.
+| Feature | What it does |
+| --- | --- |
+| **Global shortcut** | Start and stop recording without switching apps. |
+| **Live overlay** | See how long you've been speaking and how loud you are. |
+| **Text cleanup** | Remove filler words, fix grammar and keep the correction when you change your mind mid-sentence. |
+| **Automatic paste** | Paste the result into the active text field. If the transcript is empty, the app skips this step. |
 
-## Run on Windows
+## How It Works
 
-Put your Mistral API key in a file called `.env`. Use [.env.example](.env.example) as a template.
+```mermaid
+flowchart LR
+    A[Microphone] --> B[WAV file]
+    B --> C[Voxtral]
+    C --> D{Any text?}
+    D -->|Yes| E[Mistral Small]
+    E --> F[Paste with Ctrl+V]
+    D -->|No| G[Return to idle]
+    F --> G
+```
+
+The app saves the latest recording in `recordings/recording.wav` and sends it to Mistral's Voxtral for transcription. Mistral Small then returns the cleaned text in a JSON field called `updated_text`. The app copies that text to your clipboard and presses `Ctrl+V`.
+
+### Architecture
+
+The keyboard listener handles the shortcut. A worker thread records and processes the audio. Both send Qt signals to the main thread so the overlay can keep updating while they work.
+
+| File | Responsibility |
+| --- | --- |
+| [hotkey.py](dictation_app/hotkey.py) | Listen for the shortcut, start the worker and reset the overlay after success or failure. |
+| [recorder.py](dictation_app/recorder.py) | Record 16-bit mono audio at 16 kHz and calculate the microphone level for the bars. |
+| [transcriber.py](dictation_app/transcriber.py) | Send audio to Voxtral, skip blank transcripts and paste the result. |
+| [rewriter.py](dictation_app/rewriter.py) | Ask Mistral Small to clean up the transcript. |
+| [overlay.py](dictation_app/overlay.py) | Draw the microphone bars, timer and loading animation. |
+
+## Tech Stack
+
+| Purpose | Technology |
+| --- | --- |
+| Desktop app | Python and PySide6 |
+| Microphone input | PyAudio |
+| Transcription and text cleanup | Mistral API (Voxtral and Mistral Small) |
+| Keyboard and clipboard | pynput and pyperclip |
+
+## Getting Started
+
+You'll need Windows, Python 3.13, a microphone and a Mistral API key.
+
+### Install
+
+Run these commands in PowerShell.
 
 ```powershell
+git clone https://github.com/Kris-Winters/dictation-app.git
+cd dictation-app
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -e .
-New-Item -ItemType Directory -Path recordings
+New-Item -ItemType Directory -Path recordings -Force
+Copy-Item .env.example .env
+```
+
+Open `.env` and set `MISTRAL_API_KEY` to your key.
+
+### Run
+
+From the project folder, run the app and leave PowerShell open.
+
+```powershell
 .\.venv\Scripts\python.exe .\dictation_app\hotkey.py
 ```
 
-After setup, you only need the last command.
+1. Click in a text field, for example in Notepad.
+2. Press `Ctrl+Alt+H` and start speaking.
+3. Press `Ctrl+Alt+H` again and keep the text field focused until the text appears.
 
-## AI use
+**Current limitation** — Wait for the overlay to disappear before starting another recording. A second recording can overwrite the file while the first one is still processing.
+
+## Evaluations
+
+I use [10 test cases](evals/test_cases.json) to check how well the rewrite step handles self-corrections, filler words, grammar mistakes, repeated words and sentences that are already correct.
+
+Run the evaluation from the project folder. It makes one Mistral API call per example.
+
+```powershell
+Push-Location evals
+..\.venv\Scripts\python.exe .\run.py
+Pop-Location
+```
+
+The score is the percentage of outputs that match the expected text exactly. Even a punctuation difference counts as a miss.
+
+## AI Use
 
 I used GPT-6.3 Astra to design and build the [PySide6 overlay](dictation_app/overlay.py), including the audio bars, timer and loading animation.
