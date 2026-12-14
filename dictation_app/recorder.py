@@ -3,7 +3,8 @@ import wave
 from dictation_app import config
 from array import array
 import math
-from overlay import Overlay
+from dictation_app.overlay import Overlay
+import os
 
 RATE = 16000
 FORMAT = pyaudio.paInt16
@@ -16,7 +17,7 @@ def record(overlay:Overlay):
     p = pyaudio.PyAudio()
     stream = p.open(format=FORMAT, channels=CHANNELS, rate=RATE, input=True)
 
-
+    os.makedirs("recordings",exist_ok=True)
     with wave.open("recordings/recording.wav", "wb") as wf:
         wf.setnchannels(CHANNELS)
         wf.setsampwidth(p.get_sample_size(FORMAT))

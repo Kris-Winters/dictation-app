@@ -10,7 +10,12 @@ with open("evals/test_cases.json","r") as intests:
 
         if out == test["expected"]:
             correct+=1
+        else:
+            print("input: "+test["input"])
+            print("output was incorrect: "+out)
+            print("expected:"+ test["expected"])
+            
         count +=1
 
 
-print("success"+str((correct/count)*100)+"%")
+print("success: "+str((correct/count)*100)+"%")

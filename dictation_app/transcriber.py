@@ -2,8 +2,8 @@ import os
 from dotenv import load_dotenv
 import pyperclip
 from pynput.keyboard import Key, Controller
-from rewriter import rewrite
-from overlay import Overlay
+from dictation_app.rewriter import rewrite
+from dictation_app.overlay import Overlay
 from dictation_app import config
 
 

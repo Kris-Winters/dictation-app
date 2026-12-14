@@ -99,7 +99,6 @@ git clone https://github.com/Kris-Winters/dictation-app.git
 cd dictation-app
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -e .
-New-Item -ItemType Directory -Path recordings -Force
 Copy-Item .env.example .env
 ```
 
@@ -126,9 +125,7 @@ I use [10 test cases](evals/test_cases.json) to check how well the rewrite step 
 Run the evaluation from the project folder. It makes one Mistral API call per example.
 
 ```powershell
-Push-Location evals
-..\.venv\Scripts\python.exe .\run.py
-Pop-Location
+.\.venv\Scripts\python.exe .\evals\run.py
 ```
 
 The score is the percentage of outputs that match the expected text exactly. Even a punctuation difference counts as a miss.

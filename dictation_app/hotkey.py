@@ -4,7 +4,7 @@ from dictation_app import config
 import threading
 from pynput import keyboard
 from dictation_app.transcriber import transcribe
-from overlay import Overlay
+from dictation_app.overlay import Overlay
 from PySide6.QtWidgets import QApplication, QLabel
 import pyperclip
 
