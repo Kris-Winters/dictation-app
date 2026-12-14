@@ -3,13 +3,12 @@ from dictation_app.rewriter import rewrite
 
 correct = 0
 count = 0
-with open("test_cases.json","r") as intests:
+with open("evals/test_cases.json","r") as intests:
     tests = json.load(intests)
     for test in tests:
         out = rewrite(test["input"])
 
         if out == test["expected"]:
-            print("yay")
             correct+=1
         count +=1
 

@@ -4,7 +4,7 @@ import pyperclip
 from pynput.keyboard import Key, Controller
 from rewriter import rewrite
 from overlay import Overlay
-
+from dictation_app import config
 
 
 load_dotenv()
@@ -23,11 +23,13 @@ def transcribe(overlay:Overlay):
     transcriptiontext = transcription.text
     if transcriptiontext.strip() != "":
 
+        
         pyperclip.copy(rewrite(transcriptiontext))
         keyboard = Controller()
 
         with keyboard.pressed(Key.ctrl):
             keyboard.press('v')
             keyboard.release('v')
+
     
     

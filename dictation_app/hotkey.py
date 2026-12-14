@@ -6,6 +6,7 @@ from pynput import keyboard
 from dictation_app.transcriber import transcribe
 from overlay import Overlay
 from PySide6.QtWidgets import QApplication, QLabel
+import pyperclip
 
 
 app = QApplication(sys.argv)
@@ -25,11 +26,13 @@ def on_press():
     
 def record_transcribe(overlay:Overlay):
     try:
+        swap = pyperclip.paste()
         record(overlay)
         transcribe(overlay)  
     except Exception as e:
         print(e)
     finally:
+        pyperclip.copy(swap)
         config.press = False
         overlay.state_changed.emit("idle")
         
