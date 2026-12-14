@@ -22,7 +22,9 @@ Press `Ctrl+Alt+H` to record. Press it again to stop. The app cleans up what you
 
 ## Project Status
 
-**In active development.** The app records your voice, transcribes what you say, cleans up the text and pastes it where you're typing.
+**Version 0.1.0 is finished.** The app records your voice, transcribes what you say, cleans up the text and pastes it where you're typing.
+
+It runs from a terminal.
 
 ## Preview
 
@@ -49,6 +51,7 @@ Press `Ctrl+Alt+H` to record. Press it again to stop. The app cleans up what you
 | **Live overlay** | See how long you've been speaking and how loud you are. |
 | **Text cleanup** | Remove filler words, fix grammar and keep the correction when you change your mind mid-sentence. |
 | **Automatic paste** | Paste the result into the active text field. If the transcript is empty, the app skips this step. |
+| **Clipboard restore** | Put back the text you had copied before you started recording. |
 
 ## How It Works
 
@@ -63,7 +66,7 @@ flowchart LR
     F --> G
 ```
 
-The app saves the latest recording in `recordings/recording.wav` and sends it to Mistral's Voxtral for transcription. Mistral Small then returns the cleaned text in a JSON field called `updated_text`. The app copies that text to your clipboard and presses `Ctrl+V`.
+The app saves the latest recording in `recordings/recording.wav` and sends it to Mistral's Voxtral for transcription. Mistral Small then returns the cleaned text in a JSON field called `updated_text`. The app copies that text to your clipboard and presses `Ctrl+V`. Then it puts back the text that was on your clipboard before the recording.
 
 ### Architecture
 
@@ -71,7 +74,7 @@ The keyboard listener handles the shortcut. A worker thread records and processe
 
 | File | Responsibility |
 | --- | --- |
-| [hotkey.py](dictation_app/hotkey.py) | Listen for the shortcut, start the worker and reset the overlay after success or failure. |
+| [hotkey.py](dictation_app/hotkey.py) | Listen for the shortcut, start the worker, then restore the clipboard and reset the overlay after success or failure. |
 | [recorder.py](dictation_app/recorder.py) | Record 16-bit mono audio at 16 kHz and calculate the microphone level for the bars. |
 | [transcriber.py](dictation_app/transcriber.py) | Send audio to Voxtral, skip blank transcripts and paste the result. |
 | [rewriter.py](dictation_app/rewriter.py) | Ask Mistral Small to clean up the transcript. |
@@ -129,6 +132,27 @@ Run the evaluation from the project folder. It makes one Mistral API call per ex
 ```
 
 The score is the percentage of outputs that match the expected text exactly. Even a punctuation difference counts as a miss.
+
+### Results
+
+The latest run scored 8 out of 10 with `mistral-small-latest`. The run before it scored 9 out of 10, so the score changes between runs.
+
+| Category | Passed |
+| --- | --- |
+| Self-corrections | 2 of 2 |
+| Filler words | 2 of 2 |
+| Grammar mistakes | 1 of 2 |
+| Repeated words | 2 of 2 |
+| Already correct | 1 of 2 |
+
+The two misses:
+
+| Input | Output | Why it failed |
+| --- | --- | --- |
+| I didn't saw your message until this morning. | I didn’t see your message until this morning. | The grammar is fixed. The model wrote a curly apostrophe and the test expects a straight one. |
+| What time does the last train leave? | What time does the last train depart? | The sentence was already correct. The model replaced "leave" with "depart". |
+
+The first miss comes from exact matching. The text is correct. The second miss is a fault in the rewrite step, because a dictation app should keep the words you said.
 
 ## AI Use
 
