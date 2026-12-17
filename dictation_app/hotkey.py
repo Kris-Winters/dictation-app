@@ -7,6 +7,8 @@ from dictation_app.transcriber import transcribe
 from dictation_app.overlay import Overlay
 from PySide6.QtWidgets import QApplication, QLabel
 import pyperclip
+import httpx2
+from mistralai.client.errors import MistralError
 
 
 app = QApplication(sys.argv)
@@ -24,17 +26,31 @@ def on_press():
         config.x  = threading.Thread(target=record_transcribe,args=(overlay,))
         config.x.start()
     
+def error_message(error: Exception) -> str:
+    if isinstance(error, KeyError) and error.args == ("MISTRAL_API_KEY",):
+        return "No API key"
+    if isinstance(error, MistralError) and error.status_code == 401:
+        return "API key rejected"
+    if isinstance(error, httpx2.TransportError):
+        return "No internet"
+    if isinstance(error, OSError):
+        return "Mic not found"
+    return "Something went wrong"
+
 def record_transcribe(overlay:Overlay):
+    old_clipboard = None
     try:
-        swap = pyperclip.paste()
+        old_clipboard = pyperclip.paste()
         record(overlay)
-        transcribe(overlay)  
+        transcribe(overlay)
+        overlay.state_changed.emit("idle")
     except Exception as e:
         print(e)
+        overlay.error_shown.emit(error_message(e))
     finally:
-        pyperclip.copy(swap)
+        if old_clipboard is not None:
+            pyperclip.copy(old_clipboard)
         config.press = False
-        overlay.state_changed.emit("idle")
         
 
       

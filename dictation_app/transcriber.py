@@ -1,4 +1,5 @@
 import os
+import time
 from dotenv import load_dotenv
 import pyperclip
 from pynput.keyboard import Key, Controller
@@ -30,6 +31,7 @@ def transcribe(overlay:Overlay):
         with keyboard.pressed(Key.ctrl):
             keyboard.press('v')
             keyboard.release('v')
+        time.sleep(0.5)  # give the app time to read the clipboard before we put the old text back
 
     
     
