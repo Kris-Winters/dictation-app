@@ -6,6 +6,7 @@ from pynput.keyboard import Key, Controller
 from dictation_app.rewriter import rewrite
 from dictation_app.overlay import Overlay
 from dictation_app import config
+from dictation_app.recorder import RECORDING_PATH
 
 
 load_dotenv()
@@ -16,7 +17,7 @@ def transcribe(overlay:Overlay):
     overlay.state_changed.emit("processing")
     client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
-    with open("recordings/recording.wav", "rb") as audio:
+    with open(RECORDING_PATH, "rb") as audio:
         transcription = client.audio.transcriptions.complete(
             model="voxtral-mini-transcribe-3-0",
             file={"file_name": "recording.wav", "content": audio},
@@ -31,7 +32,7 @@ def transcribe(overlay:Overlay):
         with keyboard.pressed(Key.ctrl):
             keyboard.press('v')
             keyboard.release('v')
-        time.sleep(0.5)  # give the app time to read the clipboard before we put the old text back
+        time.sleep(0.5)
 
     
     

@@ -6,7 +6,7 @@
 
 **A Windows app that lets you type with your voice.**
 
-Press `Ctrl+Alt+H` to record. Press it again to stop. The app cleans up what you said and pastes it where you're typing.
+Press `Ctrl+Win+Space` to record. Press it again to stop. The app cleans up what you said and pastes it where you're typing.
 
 [Kris Winters](https://github.com/Kris-Winters)
 
@@ -66,7 +66,7 @@ flowchart LR
     F --> G
 ```
 
-The app saves the latest recording in `recordings/recording.wav` and sends it to Mistral's Voxtral for transcription. Mistral Small then returns the cleaned text in a JSON field called `updated_text`. The app copies that text to your clipboard and presses `Ctrl+V`. Then it puts back the text that was on your clipboard before the recording.
+The app saves the latest recording as `dictation_recording.wav` in your temp folder and sends it to Mistral's Voxtral for transcription. Mistral Small then returns the cleaned text in a JSON field called `updated_text`. The app copies that text to your clipboard and presses `Ctrl+V`. Then it puts back the text that was on your clipboard before the recording.
 
 ### Architecture
 
@@ -78,6 +78,7 @@ The keyboard listener handles the shortcut. A worker thread records and processe
 | [recorder.py](dictation_app/recorder.py) | Record 16-bit mono audio at 16 kHz and calculate the microphone level for the bars. |
 | [transcriber.py](dictation_app/transcriber.py) | Send audio to Voxtral, skip blank transcripts and paste the result. |
 | [rewriter.py](dictation_app/rewriter.py) | Ask Mistral Small to clean up the transcript. |
+| [tray.py](dictation_app/tray.py) | Show the tray icon with the Quit and Start with Windows options. |
 | [overlay.py](dictation_app/overlay.py) | Draw the microphone bars, timer and loading animation. |
 
 ## Tech Stack
@@ -109,15 +110,17 @@ Open `.env` and set `MISTRAL_API_KEY` to your key.
 
 ### Run
 
-From the project folder, run the app and leave PowerShell open.
+From the project folder, run the app. You can close PowerShell afterwards: the app keeps running in the system tray.
 
 ```powershell
-.\.venv\Scripts\python.exe .\dictation_app\hotkey.py
+.\.venv\Scripts\pythonw.exe .\dictation_app\hotkey.py
 ```
 
+Right-click the microphone icon in the tray to quit the app or to make it start with Windows.
+
 1. Click in a text field, for example in Notepad.
-2. Press `Ctrl+Alt+H` and start speaking.
-3. Press `Ctrl+Alt+H` again and keep the text field focused until the text appears.
+2. Press `Ctrl+Win+Space` and start speaking.
+3. Press `Ctrl+Win+Space` again and keep the text field focused until the text appears.
 
 The app ignores the shortcut while it processes a recording. Wait for the overlay to disappear before starting another one.
 
