@@ -2,9 +2,11 @@ import sys
 import winreg
 from pathlib import Path
 
-from PySide6.QtCore import QRectF, Qt
+from PySide6.QtCore import QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
+
+from dictation_app.settings_window import SettingsWindow
 
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 APP_NAME = "DictationApp"
@@ -48,12 +50,17 @@ def microphone_icon() -> QIcon:
 
 
 class Tray(QSystemTrayIcon):
+    settings_saved = Signal(object)
+
     def __init__(self, app: QApplication):
         super().__init__(microphone_icon(), app)
         app.setQuitOnLastWindowClosed(False)
-        self.setToolTip("Dictation App (Ctrl+Win+Space)")
+        self.setToolTip("Dictation App")
+        self.settings_window = None
+        self.activated.connect(self._on_activated)
 
         self.menu = QMenu()
+        self.menu.addAction("Settings…", self.open_settings)
         startup = self.menu.addAction("Start with Windows")
         startup.setCheckable(True)
         startup.setChecked(starts_with_windows())
@@ -63,3 +70,16 @@ class Tray(QSystemTrayIcon):
 
         self.setContextMenu(self.menu)
         self.show()
+
+    def open_settings(self):
+        if self.settings_window is None or not self.settings_window.isVisible():
+            self.settings_window = SettingsWindow()
+            self.settings_window.setWindowIcon(self.icon())
+            self.settings_window.saved.connect(self.settings_saved.emit)
+        self.settings_window.show()
+        self.settings_window.raise_()
+        self.settings_window.activateWindow()
+
+    def _on_activated(self, reason):
+        if reason == QSystemTrayIcon.Trigger:
+            self.open_settings()

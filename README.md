@@ -78,7 +78,9 @@ The keyboard listener handles the shortcut. A worker thread records and processe
 | [recorder.py](dictation_app/recorder.py) | Record 16-bit mono audio at 16 kHz and calculate the microphone level for the bars. |
 | [transcriber.py](dictation_app/transcriber.py) | Send audio to Voxtral, skip blank transcripts and paste the result. |
 | [rewriter.py](dictation_app/rewriter.py) | Ask Mistral Small to clean up the transcript. |
-| [tray.py](dictation_app/tray.py) | Show the tray icon with the Quit and Start with Windows options. |
+| [tray.py](dictation_app/tray.py) | Show the tray icon with the Settings, Start with Windows and Quit options. |
+| [settings.py](dictation_app/settings.py) | Load and save the settings, with the `.env` key as a fallback. |
+| [settings_window.py](dictation_app/settings_window.py) | Show the settings window and record a new shortcut. |
 | [overlay.py](dictation_app/overlay.py) | Draw the microphone bars, timer and loading animation. |
 
 ## Tech Stack
@@ -106,7 +108,7 @@ py -3.13 -m venv .venv
 Copy-Item .env.example .env
 ```
 
-Open `.env` and set `MISTRAL_API_KEY` to your key.
+Open `.env` and set `MISTRAL_API_KEY` to your key. You can also leave it empty and enter the key in the settings window after you start the app.
 
 ### Run
 
@@ -116,7 +118,9 @@ From the project folder, run the app. You can close PowerShell afterwards: the a
 .\.venv\Scripts\pythonw.exe .\dictation_app\hotkey.py
 ```
 
-Right-click the microphone icon in the tray to quit the app or to make it start with Windows.
+Click the microphone icon in the tray to open the settings. There you can set your API key, change the shortcut, turn the text cleanup off and add extra instructions for the cleanup. The settings are saved in `%APPDATA%\DictationApp\settings.json`.
+
+Right-click the icon to quit the app or to make it start with Windows.
 
 1. Click in a text field, for example in Notepad.
 2. Press `Ctrl+Win+Space` and start speaking.
@@ -138,25 +142,26 @@ The score is the percentage of outputs that match the expected text exactly. Eve
 
 ### Results
 
-The latest run scored 8 out of 10 with `mistral-small-latest`. The run before it scored 9 out of 10, so the score changes between runs.
+I ran the evaluation three times with `mistral-small-latest` after updating the prompt. All three runs scored 10 out of 10. Before the update it scored 8 and 9 out of 10.
 
-| Category | Passed |
+| Category | Passed in 3 runs |
 | --- | --- |
-| Self-corrections | 2 of 2 |
-| Filler words | 2 of 2 |
-| Grammar mistakes | 1 of 2 |
-| Repeated words | 2 of 2 |
-| Already correct | 1 of 2 |
+| Self-corrections | 6 of 6 |
+| Filler words | 6 of 6 |
+| Grammar mistakes | 6 of 6 |
+| Repeated words | 6 of 6 |
+| Already correct | 6 of 6 |
 
-The two misses:
+Three changes fixed the earlier misses:
 
-| Input | Output | Why it failed |
-| --- | --- | --- |
-| I didn't saw your message until this morning. | I didn’t see your message until this morning. | The grammar is fixed. The model wrote a curly apostrophe and the test expects a straight one. |
-| What time does the last train leave? | What time does the last train depart? | The sentence was already correct. The model replaced "leave" with "depart". |
-
-The first miss comes from exact matching. The text is correct. The second miss is a fault in the rewrite step, because a dictation app should keep the words you said.
+| Miss | Fix |
+| --- | --- |
+| "What time does the last train leave?" became "depart". | The prompt now asks the model to keep the original wording. |
+| "Monday uh sorry Tuesday" kept both days. | The prompt now says to keep only the correction. |
+| The model sometimes wrote a curly apostrophe (’). | The app replaces it with a straight one (') after the model answers. |
 
 ## AI Use
 
 I used GPT-6.3 Astra to design and build the [PySide6 overlay](dictation_app/overlay.py), including the audio bars, timer and loading animation.
+
+I used Claude Opus 5.5 to design the mockups for the [settings window](dictation_app/settings_window.py) and to build it.

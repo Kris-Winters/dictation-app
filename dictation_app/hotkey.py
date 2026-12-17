@@ -6,6 +6,7 @@ from pynput import keyboard
 from dictation_app.transcriber import transcribe
 from dictation_app.overlay import Overlay
 from dictation_app.tray import Tray
+from dictation_app.settings import DEFAULT_SETTINGS, MissingApiKeyError, load_settings
 from PySide6.QtWidgets import QApplication, QLabel
 import pyperclip
 import httpx2
@@ -29,7 +30,7 @@ def on_press():
         config.x.start()
     
 def error_message(error: Exception) -> str:
-    if isinstance(error, KeyError) and error.args == ("MISTRAL_API_KEY",):
+    if isinstance(error, MissingApiKeyError):
         return "No API key"
     if isinstance(error, MistralError) and error.status_code == 401:
         return "API key rejected"
@@ -42,9 +43,12 @@ def error_message(error: Exception) -> str:
 def record_transcribe(overlay:Overlay):
     old_clipboard = None
     try:
+        settings = load_settings()
+        if settings["api_key"] == "":
+            raise MissingApiKeyError()
         old_clipboard = pyperclip.paste()
         record(overlay)
-        transcribe(overlay)
+        transcribe(overlay, settings)
         overlay.state_changed.emit("idle")
     except Exception as e:
         print(e)
@@ -60,12 +64,24 @@ def record_transcribe(overlay:Overlay):
 def on_release():
     None
 
-hotkey = keyboard.HotKey(keyboard.HotKey.parse('<ctrl>+<cmd>+<space>'),on_press)
+def make_hotkey(shortcut: str) -> keyboard.HotKey:
+    try:
+        return keyboard.HotKey(keyboard.HotKey.parse(shortcut), on_press)
+    except ValueError:
+        return keyboard.HotKey(keyboard.HotKey.parse(DEFAULT_SETTINGS["shortcut"]), on_press)
+
+def change_shortcut(settings:dict):
+    global hotkey
+    hotkey = make_hotkey(settings["shortcut"])
+
+hotkey = make_hotkey(load_settings()["shortcut"])
+tray.settings_saved.connect(change_shortcut)
+
 def for_canonical(f):
     return lambda k: f(l.canonical(k))
 with keyboard.Listener(
-        on_press=for_canonical(hotkey.press),
-        on_release=for_canonical(hotkey.release)) as l: app.exec()
+        on_press=for_canonical(lambda key: hotkey.press(key)),
+        on_release=for_canonical(lambda key: hotkey.release(key))) as l: app.exec()
 
 
 

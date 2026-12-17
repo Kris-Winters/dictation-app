@@ -1,19 +1,26 @@
-from dotenv import load_dotenv
 from mistralai.client import Mistral
-import os
 import json
-load_dotenv()
 
-def rewrite(input:str)->str:
-    client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+SYSTEM_PROMPT = """Clean up any grammatical errors, filler words and talking mistakes.
+Keep as much of the original sentences and wording as possible.
+When the speaker corrects themselves, keep only the correction."""
+        
+
+def rewrite(input:str, api_key:str, extra_instructions:str = "")->str:
+    prompt = SYSTEM_PROMPT
+    if extra_instructions.strip():
+        prompt += "\n\n" + extra_instructions.strip()
+
+    client = Mistral(api_key=api_key)
     response = client.chat.complete(model = "mistral-small-latest",messages=[
+        {
+            "role": "system",
+            "content": prompt
+        },
         {
             "role": "user",
             "content": input,
 
-        },{
-            "role": "system",
-            "content": "Clean up any grammatical errors and filler words / talking mistakes. Do only give the updated text back nothing else"
         }
     ],stream=False, response_format={
         "type": "json_schema",
@@ -32,5 +39,5 @@ def rewrite(input:str)->str:
     }
     )
     content = response.choices[0].message.content
-    return json.loads(content)["updated_text"]
+    return json.loads(content)["updated_text"].replace("’", "'")
 
