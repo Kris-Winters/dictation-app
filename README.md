@@ -98,17 +98,7 @@ If the saved key is blank, the app reads `MISTRAL_API_KEY` from the environment 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Record WAV] --> B[Voxtral]
-    B --> C{Any text?}
-    C -->|No| D[Return to idle]
-    C -->|Yes| E{Cleanup on?}
-    E -->|Yes| F[Mistral Small]
-    E -->|No| G[Paste with Ctrl+V]
-    F --> G
-    G --> D
-```
+![Voxtral transcribes the recording. The app skips blank transcripts and pastes the rest with or without cleanup by Mistral Small.](docs/images/workflow.svg)
 
 The app records 16-bit mono audio at 16 kHz. It leaves `dictation_recording.wav` in your temporary folder and overwrites it on the next recording.
 

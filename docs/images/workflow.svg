@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="232" viewBox="0 0 840 232">
+  <title>From recording to paste</title>
+  <desc>Voxtral transcribes the recording. A blank transcript stops the process. Otherwise, the app pastes the transcript directly or cleans it up with Mistral Small first.</desc>
+  <rect width="840" height="232" rx="16" fill="#19191d"/>
+  <g fill="#242429" stroke="#48484f">
+    <rect x="24" y="24" width="162" height="126" rx="12"/>
+    <rect x="234" y="24" width="162" height="126" rx="12"/>
+    <rect x="444" y="24" width="162" height="126" rx="12" fill="#332523" stroke="#bc6a57"/>
+    <rect x="654" y="24" width="162" height="126" rx="12"/>
+  </g>
+
+  <g fill="none" stroke="#ff927a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="99" y="41" width="12" height="20" rx="6"/>
+    <path d="M93 55a12 12 0 0 0 24 0 M105 67v6 M99 73h12"/>
+    <path d="M299 55v4 M305 49v16 M312 42v30 M319 47v20 M326 51v12 M332 55v4"/>
+    <path d="M509 60v6h6l19-19-6-6z M523 46l6 6 M509 73h32 M524 66h17"/>
+    <rect x="723" y="45" width="24" height="28" rx="3"/>
+    <rect x="729" y="41" width="12" height="8" rx="2" fill="#242429"/>
+    <path d="M729 57h12 M729 63h8"/>
+  </g>
+
+  <g fill="none" stroke="#ff927a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M187 87h39l-6-6m6 6-6 6 M397 87h39l-6-6m6 6-6 6 M607 87h39l-6-6m6 6-6 6"/>
+    <path d="M315 151v32q0 11 11 11h133 M591 194h133q11 0 11-11v-25l-6 6m6-6 6 6"/>
+    <path d="M315 173v10q0 11-11 11h-61l6-6m-6 6 6 6" stroke="#b5b5c1"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <g fill="#f6f4ef" font-size="20" font-weight="bold">
+      <text x="105" y="101">Record</text>
+      <text x="315" y="101">Transcribe</text>
+      <text x="525" y="101">Clean up</text>
+      <text x="735" y="101">Paste</text>
+    </g>
+    <g fill="#d0d0da" font-size="16">
+      <text x="105" y="127">WAV file</text>
+      <text x="315" y="127">Voxtral</text>
+      <text x="525" y="127">Mistral Small</text>
+      <text x="735" y="127">Ctrl+V</text>
+      <text x="132" y="199">Blank transcript? Stop.</text>
+      <text x="525" y="199" fill="#ffab98">Cleanup off</text>
+    </g>
+  </g>
+</svg>
